@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 Not Found</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --paper: #fff8e8;
+      --ink: #1f2925;
+      --line: #24302c;
+      --teal: #158b8f;
+      --coral: #d75d45;
+      --yellow: #e8b84a;
+      --green: #5aa36a;
+      --cream: #fffdf5;
+      --shadow: rgba(36, 48, 44, .16);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(135deg, rgba(21, 139, 143, .18) 0 32%, transparent 32%),
+        linear-gradient(45deg, transparent 0 72%, rgba(215, 93, 69, .20) 72%),
+        var(--paper);
+    }
+    main {
+      width: min(1060px, 100%);
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 2px solid var(--line);
+      background: var(--yellow);
+      font-weight: 800;
+    }
+    .code {
+      margin: 0;
+      font-size: 8rem;
+      line-height: .86;
+      font-weight: 950;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 16px;
+      max-width: 34rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .response {
+      margin: 22px 0;
+      padding: 16px;
+      border: 3px solid var(--line);
+      background: #1f2925;
+      color: #fff8e8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.6;
+      box-shadow: 8px 8px 0 var(--shadow);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    nav a {
+      min-width: 52px;
+      padding: 8px 10px;
+      border: 2px solid var(--line);
+      color: var(--ink);
+      background: var(--cream);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    nav a[aria-current="page"] {
+      background: var(--coral);
+      color: var(--cream);
+    }
+    .scene {
+      position: relative;
+      min-height: 440px;
+      border: 4px solid var(--line);
+      background: #eef8f2;
+      overflow: hidden;
+      box-shadow: 12px 12px 0 var(--shadow);
+    }
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(36, 48, 44, .08) 1px, transparent 1px),
+        linear-gradient(rgba(36, 48, 44, .08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .route {
+      position: absolute;
+      height: 14px;
+      border: 4px solid var(--line);
+      border-left: 0;
+      border-right: 0;
+      background: repeating-linear-gradient(90deg, var(--teal) 0 22px, transparent 22px 34px);
+    }
+    .r1 {
+      left: 8%;
+      top: 25%;
+      width: 44%;
+      transform: rotate(8deg);
+    }
+    .r2 {
+      right: 10%;
+      top: 55%;
+      width: 46%;
+      transform: rotate(-15deg);
+    }
+    .r3 {
+      left: 24%;
+      bottom: 22%;
+      width: 40%;
+      transform: rotate(22deg);
+      background: repeating-linear-gradient(90deg, var(--coral) 0 18px, transparent 18px 30px);
+    }
+    .sign {
+      position: absolute;
+      left: 50%;
+      top: 21%;
+      width: 170px;
+      padding: 18px 12px;
+      border: 4px solid var(--line);
+      background: var(--yellow);
+      transform: translateX(-50%) rotate(-3deg);
+      text-align: center;
+      font-weight: 950;
+      font-size: 1.25rem;
+      box-shadow: 7px 7px 0 var(--shadow);
+    }
+    .sign::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 8px;
+      height: 118px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+    .pin {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border: 4px solid var(--line);
+      border-radius: 50% 50% 50% 0;
+      background: var(--coral);
+      transform: rotate(-45deg);
+      box-shadow: 6px 6px 0 var(--shadow);
+    }
+    .pin::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 4px solid var(--line);
+      border-radius: 50%;
+      background: var(--cream);
+    }
+    .p1 { left: 12%; bottom: 20%; }
+    .p2 { right: 13%; top: 16%; background: var(--green); }
+    .ticket {
+      position: absolute;
+      right: 12%;
+      bottom: 18%;
+      width: 150px;
+      height: 84px;
+      border: 4px solid var(--line);
+      background: var(--cream);
+      transform: rotate(8deg);
+      box-shadow: 7px 7px 0 var(--shadow);
+    }
+    .ticket::before {
+      content: "NO MATCH";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 16px;
+      border-bottom: 4px solid var(--line);
+      padding-bottom: 10px;
+      font-size: .9rem;
+      font-weight: 950;
+    }
+    .ticket::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 42px;
+      bottom: 16px;
+      height: 8px;
+      background: var(--line);
+      box-shadow: 0 14px 0 var(--line);
+    }
+    @media (max-width: 760px) {
+      body { padding: 18px; }
+      main { grid-template-columns: 1fr; gap: 22px; }
+      .code { font-size: 5.2rem; }
+      h1 { font-size: 1.55rem; }
+      .scene { min-height: 330px; }
+      .sign { width: 140px; font-size: 1rem; }
+      .ticket { width: 126px; right: 7%; }
+    }
+    .game {
+      margin-top: 22px;
+      padding: 14px;
+      border: 3px solid var(--line);
+      background: var(--cream, #fffdf5);
+      box-shadow: 8px 8px 0 var(--shadow, rgba(36, 48, 44, .16));
+    }
+    .game-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .game h2 {
+      margin: 0;
+      font-size: .95rem;
+      line-height: 1.2;
+    }
+    .game-score {
+      padding: 6px 10px;
+      border: 2px solid var(--line);
+      background: var(--yellow, var(--gold, #e5a936));
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 900;
+    }
+    .playfield {
+      position: relative;
+      height: 150px;
+      border: 3px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(36, 48, 44, .08) 1px, transparent 1px),
+        linear-gradient(rgba(36, 48, 44, .08) 1px, transparent 1px),
+        #eef7f3;
+      background-size: 24px 24px;
+      overflow: hidden;
+      outline: 0;
+    }
+    .playfield:focus-visible {
+      box-shadow: 0 0 0 3px var(--yellow, var(--gold, #e5a936));
+    }
+    .falling {
+      position: absolute;
+      left: 50%;
+      top: -16%;
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--line);
+      background: var(--red, #c84b3b);
+      transform: translate(-50%, -50%) rotate(8deg);
+      box-shadow: 4px 4px 0 var(--shadow, rgba(36, 48, 44, .16));
+    }
+    .falling::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 7px;
+      height: 4px;
+      background: var(--cream, #fffdf5);
+      box-shadow: 0 8px 0 var(--cream, #fffdf5);
+    }
+    .paddle {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 64px;
+      height: 18px;
+      border: 3px solid var(--line);
+      background: var(--teal, #168a8f);
+      transform: translateX(-50%);
+      box-shadow: 4px 4px 0 var(--shadow, rgba(36, 48, 44, .16));
+    }
+    .game-controls {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .game button {
+      height: 38px;
+      border: 2px solid var(--line);
+      background: var(--yellow, var(--gold, #e5a936));
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .game-status {
+      margin: 8px 0 0;
+      min-height: 1.35em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    @media (max-width: 760px) {
+      .game { padding: 12px; }
+      .playfield { height: 130px; }
+      .game-controls { grid-template-columns: 44px 1fr 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="title">
+      <span class="kicker">HTTP STATUS</span>
+      <p class="code">404</p>
+      <h1 id="title">Not Found</h1>
+      <p>指定されたページは見つかりませんでした。URLが違うか、ページが移動・削除された可能性があります。</p>
+      <div class="response">HTTP/1.1 404 Not Found<br>GET /missing-page.html</div>
+      <nav aria-label="ステータスページ">
+        <a href="400_.html">400</a>
+        <a href="401.html">401</a>
+        <a href="403.html">403</a>
+        <a href="404.html" aria-current="page">404</a>
+        <a href="429.html">429</a>
+        <a href="500.html">500</a>
+        <a href="503_.html">503</a>
+      </nav>
+      <div class="game" role="region" aria-labelledby="game-title">
+        <div class="game-head">
+          <h2 id="game-title">RECOVERY GAME</h2>
+          <div class="game-score"><span data-score>0</span>/8</div>
+        </div>
+        <div class="playfield" tabindex="0" data-game aria-label="Recovery game">
+          <div class="falling" data-item></div>
+          <div class="paddle" data-paddle></div>
+        </div>
+        <div class="game-controls">
+          <button type="button" data-left aria-label="left">&lt;</button>
+          <button type="button" data-start>START</button>
+          <button type="button" data-right aria-label="right">&gt;</button>
+        </div>
+        <p class="game-status" data-status aria-live="polite">READY</p>
+      </div>
+    </section>
+    <section class="scene" aria-label="目的地が見つからない地図のイラスト">
+      <div class="map-grid"></div>
+      <div class="route r1"></div>
+      <div class="route r2"></div>
+      <div class="route r3"></div>
+      <div class="sign">ROUTE 404</div>
+      <div class="pin p1"></div>
+      <div class="pin p2"></div>
+      <div class="ticket"></div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const game = document.querySelector("[data-game]");
+      if (!game) return;
+      const paddle = document.querySelector("[data-paddle]");
+      const item = document.querySelector("[data-item]");
+      const scoreEl = document.querySelector("[data-score]");
+      const statusEl = document.querySelector("[data-status]");
+      const startBtn = document.querySelector("[data-start]");
+      const target = 8;
+      let paddleX = 50;
+      let itemX = 50;
+      let itemY = -16;
+      let score = 0;
+      let running = false;
+      let frame = 0;
+      let last = 0;
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const setStatus = text => { statusEl.textContent = text; };
+      const resetItem = () => {
+        itemX = 8 + Math.random() * 84;
+        itemY = -12;
+      };
+      const render = () => {
+        paddle.style.left = paddleX + "%";
+        item.style.left = itemX + "%";
+        item.style.top = itemY + "%";
+        scoreEl.textContent = score;
+      };
+      const finish = () => {
+        running = false;
+        cancelAnimationFrame(frame);
+        startBtn.textContent = "AGAIN";
+        setStatus("RECOVERED");
+        render();
+      };
+      const tick = now => {
+        if (!running) return;
+        const delta = Math.min(40, now - last || 16);
+        last = now;
+        itemY += delta * 0.038;
+        if (itemY >= 78 && itemY <= 92 && Math.abs(itemX - paddleX) < 13) {
+          score += 1;
+          setStatus("FIXED");
+          if (score >= target) {
+            finish();
+            return;
+          }
+          resetItem();
+        } else if (itemY > 112) {
+          setStatus("MISS");
+          resetItem();
+        }
+        render();
+        frame = requestAnimationFrame(tick);
+      };
+      const start = () => {
+        score = 0;
+        paddleX = 50;
+        running = true;
+        startBtn.textContent = "START";
+        resetItem();
+        last = performance.now();
+        setStatus("RUNNING");
+        render();
+        game.focus({ preventScroll: true });
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(tick);
+      };
+      const move = amount => {
+        paddleX = clamp(paddleX + amount, 9, 91);
+        render();
+      };
+      startBtn.addEventListener("click", start);
+      document.querySelector("[data-left]").addEventListener("click", () => move(-11));
+      document.querySelector("[data-right]").addEventListener("click", () => move(11));
+      game.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          move(-8);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          move(8);
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          start();
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>403 Forbidden</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --paper: #f6f0df;
+      --ink: #202623;
+      --line: #26312d;
+      --brick: #b95745;
+      --blue: #287f93;
+      --gold: #e4ad3b;
+      --cream: #fffaf0;
+      --shadow: rgba(38, 49, 45, .16);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(135deg, rgba(185, 87, 69, .18) 0 37%, transparent 37%),
+        linear-gradient(45deg, transparent 0 70%, rgba(40, 127, 147, .20) 70%),
+        var(--paper);
+    }
+    main {
+      width: min(1060px, 100%);
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 2px solid var(--line);
+      background: var(--gold);
+      font-weight: 800;
+    }
+    .code {
+      margin: 0;
+      font-size: 8rem;
+      line-height: .86;
+      font-weight: 950;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 16px;
+      max-width: 34rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .response {
+      margin: 22px 0;
+      padding: 16px;
+      border: 3px solid var(--line);
+      background: #202623;
+      color: #fff7e6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.6;
+      box-shadow: 8px 8px 0 var(--shadow);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    nav a {
+      min-width: 52px;
+      padding: 8px 10px;
+      border: 2px solid var(--line);
+      color: var(--ink);
+      background: var(--cream);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    nav a[aria-current="page"] {
+      background: var(--brick);
+      color: var(--cream);
+    }
+    .scene {
+      position: relative;
+      min-height: 440px;
+      border: 4px solid var(--line);
+      background: #f9f5e9;
+      overflow: hidden;
+      box-shadow: 12px 12px 0 var(--shadow);
+    }
+    .wall {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(38, 49, 45, .10) 1px, transparent 1px),
+        linear-gradient(rgba(38, 49, 45, .10) 1px, transparent 1px);
+      background-size: 54px 34px;
+    }
+    .door {
+      position: absolute;
+      left: 25%;
+      bottom: 12%;
+      width: 50%;
+      height: 68%;
+      border: 5px solid var(--line);
+      background: var(--brick);
+      box-shadow: 9px 9px 0 var(--shadow);
+    }
+    .door::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 4px solid rgba(255, 250, 240, .65);
+    }
+    .door::after {
+      content: "";
+      position: absolute;
+      right: 12%;
+      top: 49%;
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--line);
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .bar {
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      top: 46%;
+      height: 36px;
+      border: 4px solid var(--line);
+      background: var(--gold);
+      transform: rotate(-7deg);
+      box-shadow: 7px 7px 0 var(--shadow);
+    }
+    .bar::before {
+      content: "NO ACCESS";
+      display: block;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 28px;
+      font-weight: 950;
+    }
+    .lock {
+      position: absolute;
+      left: 50%;
+      top: 28%;
+      width: 86px;
+      height: 70px;
+      border: 4px solid var(--line);
+      background: var(--blue);
+      transform: translateX(-50%);
+      box-shadow: 7px 7px 0 var(--shadow);
+    }
+    .lock::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 58px;
+      height: 54px;
+      border: 5px solid var(--line);
+      border-bottom: 0;
+      border-radius: 38px 38px 0 0;
+      background: transparent;
+    }
+    .lock::after {
+      content: "";
+      position: absolute;
+      left: 37px;
+      top: 24px;
+      width: 12px;
+      height: 26px;
+      background: var(--line);
+      border-radius: 8px;
+    }
+    .floor {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 10%;
+      height: 6px;
+      background: var(--line);
+    }
+    @media (max-width: 760px) {
+      body { padding: 18px; }
+      main { grid-template-columns: 1fr; gap: 22px; }
+      .code { font-size: 5.2rem; }
+      h1 { font-size: 1.55rem; }
+      .scene { min-height: 330px; }
+      .door { left: 19%; width: 62%; }
+      .bar { left: 9%; right: 9%; }
+    }
+    .game {
+      margin-top: 22px;
+      padding: 14px;
+      border: 3px solid var(--line);
+      background: var(--cream, #fffdf5);
+      box-shadow: 8px 8px 0 var(--shadow, rgba(38, 49, 45, .16));
+    }
+    .game-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .game h2 {
+      margin: 0;
+      font-size: .95rem;
+      line-height: 1.2;
+    }
+    .game-score {
+      padding: 6px 10px;
+      border: 2px solid var(--line);
+      background: var(--yellow, var(--gold, #e5a936));
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 900;
+    }
+    .playfield {
+      position: relative;
+      height: 150px;
+      border: 3px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(38, 49, 45, .08) 1px, transparent 1px),
+        linear-gradient(rgba(38, 49, 45, .08) 1px, transparent 1px),
+        #eef7f3;
+      background-size: 24px 24px;
+      overflow: hidden;
+      outline: 0;
+    }
+    .playfield:focus-visible {
+      box-shadow: 0 0 0 3px var(--yellow, var(--gold, #e5a936));
+    }
+    .falling {
+      position: absolute;
+      left: 50%;
+      top: -16%;
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--line);
+      background: var(--red, #c84b3b);
+      transform: translate(-50%, -50%) rotate(8deg);
+      box-shadow: 4px 4px 0 var(--shadow, rgba(38, 49, 45, .16));
+    }
+    .falling::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 7px;
+      height: 4px;
+      background: var(--cream, #fffdf5);
+      box-shadow: 0 8px 0 var(--cream, #fffdf5);
+    }
+    .paddle {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 64px;
+      height: 18px;
+      border: 3px solid var(--line);
+      background: var(--teal, #168a8f);
+      transform: translateX(-50%);
+      box-shadow: 4px 4px 0 var(--shadow, rgba(38, 49, 45, .16));
+    }
+    .game-controls {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .game button {
+      height: 38px;
+      border: 2px solid var(--line);
+      background: var(--yellow, var(--gold, #e5a936));
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .game-status {
+      margin: 8px 0 0;
+      min-height: 1.35em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    @media (max-width: 760px) {
+      .game { padding: 12px; }
+      .playfield { height: 130px; }
+      .game-controls { grid-template-columns: 44px 1fr 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="title">
+      <span class="kicker">HTTP STATUS</span>
+      <p class="code">403</p>
+      <h1 id="title">Forbidden</h1>
+      <p>認証はできても、この場所へ入る権限がありません。サーバはリクエスト内容を理解したうえで、アクセスを拒否しています。</p>
+      <div class="response">HTTP/1.1 403 Forbidden<br>Permission: denied</div>
+      <nav aria-label="ステータスページ">
+        <a href="400_.html">400</a>
+        <a href="401.html">401</a>
+        <a href="403.html" aria-current="page">403</a>
+        <a href="404.html">404</a>
+        <a href="429.html">429</a>
+        <a href="500.html">500</a>
+        <a href="503_.html">503</a>
+      </nav>
+      <div class="game" role="region" aria-labelledby="game-title">
+        <div class="game-head">
+          <h2 id="game-title">RECOVERY GAME</h2>
+          <div class="game-score"><span data-score>0</span>/8</div>
+        </div>
+        <div class="playfield" tabindex="0" data-game aria-label="Recovery game">
+          <div class="falling" data-item></div>
+          <div class="paddle" data-paddle></div>
+        </div>
+        <div class="game-controls">
+          <button type="button" data-left aria-label="left">&lt;</button>
+          <button type="button" data-start>START</button>
+          <button type="button" data-right aria-label="right">&gt;</button>
+        </div>
+        <p class="game-status" data-status aria-live="polite">READY</p>
+      </div>
+    </section>
+    <section class="scene" aria-label="封鎖された扉のイラスト">
+      <div class="wall"></div>
+      <div class="door"></div>
+      <div class="lock"></div>
+      <div class="bar"></div>
+      <div class="floor"></div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const game = document.querySelector("[data-game]");
+      if (!game) return;
+      const paddle = document.querySelector("[data-paddle]");
+      const item = document.querySelector("[data-item]");
+      const scoreEl = document.querySelector("[data-score]");
+      const statusEl = document.querySelector("[data-status]");
+      const startBtn = document.querySelector("[data-start]");
+      const target = 8;
+      let paddleX = 50;
+      let itemX = 50;
+      let itemY = -16;
+      let score = 0;
+      let running = false;
+      let frame = 0;
+      let last = 0;
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const setStatus = text => { statusEl.textContent = text; };
+      const resetItem = () => {
+        itemX = 8 + Math.random() * 84;
+        itemY = -12;
+      };
+      const render = () => {
+        paddle.style.left = paddleX + "%";
+        item.style.left = itemX + "%";
+        item.style.top = itemY + "%";
+        scoreEl.textContent = score;
+      };
+      const finish = () => {
+        running = false;
+        cancelAnimationFrame(frame);
+        startBtn.textContent = "AGAIN";
+        setStatus("RECOVERED");
+        render();
+      };
+      const tick = now => {
+        if (!running) return;
+        const delta = Math.min(40, now - last || 16);
+        last = now;
+        itemY += delta * 0.038;
+        if (itemY >= 78 && itemY <= 92 && Math.abs(itemX - paddleX) < 13) {
+          score += 1;
+          setStatus("FIXED");
+          if (score >= target) {
+            finish();
+            return;
+          }
+          resetItem();
+        } else if (itemY > 112) {
+          setStatus("MISS");
+          resetItem();
+        }
+        render();
+        frame = requestAnimationFrame(tick);
+      };
+      const start = () => {
+        score = 0;
+        paddleX = 50;
+        running = true;
+        startBtn.textContent = "START";
+        resetItem();
+        last = performance.now();
+        setStatus("RUNNING");
+        render();
+        game.focus({ preventScroll: true });
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(tick);
+      };
+      const move = amount => {
+        paddleX = clamp(paddleX + amount, 9, 91);
+        render();
+      };
+      startBtn.addEventListener("click", start);
+      document.querySelector("[data-left]").addEventListener("click", () => move(-11));
+      document.querySelector("[data-right]").addEventListener("click", () => move(11));
+      game.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          move(-8);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          move(8);
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          start();
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
